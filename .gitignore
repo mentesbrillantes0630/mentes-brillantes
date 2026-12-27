@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.mbunit
+*.mp3
+*.pdf
+*.zip
+*Informe*.json
+*Respaldo*.json
+*.pem
+*serviceAccount*.json

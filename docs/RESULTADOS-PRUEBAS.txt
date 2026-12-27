@@ -1,0 +1,80 @@
+
+> mentes-brillantes-smart@0.1.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: envía escritura solo de creación con timestamp de servidor y consulta incremental inclusiva
+ok 1 - envía escritura solo de creación con timestamp de servidor y consulta incremental inclusiva
+  ---
+  duration_ms: 110.084206
+  type: 'test'
+  ...
+# Subtest: reenvío confirmado no modifica el evento original; colisión diferente se rechaza
+ok 2 - reenvío confirmado no modifica el evento original; colisión diferente se rechaza
+  ---
+  duration_ms: 4.522348
+  type: 'test'
+  ...
+# Subtest: paquete, manifiesto, índice y actualizaciones
+ok 3 - paquete, manifiesto, índice y actualizaciones
+  ---
+  duration_ms: 38.581096
+  type: 'test'
+  ...
+# Subtest: paquete real: Unit 42 completo y válido
+ok 4 - paquete real: Unit 42 completo y válido
+  ---
+  duration_ms: 1284.577019
+  type: 'test'
+  ...
+# Subtest: fusiona intentos de dos dispositivos sin perder el error inicial; recepción repetida no duplica
+ok 5 - fusiona intentos de dos dispositivos sin perder el error inicial; recepción repetida no duplica
+  ---
+  duration_ms: 25.629352
+  type: 'test'
+  ...
+# Subtest: un error obliga a refuerzo; marcar complete no lo salta
+ok 6 - un error obliga a refuerzo; marcar complete no lo salta
+  ---
+  duration_ms: 1.834474
+  type: 'test'
+  ...
+# Subtest: la validación adulta no se confunde con el intento del alumno
+ok 7 - la validación adulta no se confunde con el intento del alumno
+  ---
+  duration_ms: 0.53562
+  type: 'test'
+  ...
+# Subtest: repetir un test conserva respuestas del intento anterior
+ok 8 - repetir un test conserva respuestas del intento anterior
+  ---
+  duration_ms: 0.796414
+  type: 'test'
+  ...
+# Subtest: importación histórica y reintento incremental
+ok 9 - importación histórica y reintento incremental
+  ---
+  duration_ms: 1.331323
+  type: 'test'
+  ...
+# Subtest: reanudación conserva la vista de evaluación
+ok 10 - reanudación conserva la vista de evaluación
+  ---
+  duration_ms: 0.834041
+  type: 'test'
+  ...
+# Subtest: API rechaza usuario anónimo, desconocido y publicación desde alumno
+ok 11 - API rechaza usuario anónimo, desconocido y publicación desde alumno
+  ---
+  duration_ms: 81.297454
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1509.077973
