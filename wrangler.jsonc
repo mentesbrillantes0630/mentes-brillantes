@@ -13,7 +13,7 @@
   "r2_buckets": [
     {
       "binding": "MEDIA",
-      "bucket_name": "mentes-brillantes-smart-media"
+      "bucket_name": "mentes-brillantes"
     }
   ],
   "keep_vars": true
