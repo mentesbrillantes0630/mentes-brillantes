@@ -6,7 +6,7 @@ Motor extraído de `Mentes-Brillantes-Unit-42-Lectura-Fluida.html`. Conserva Nor
 
 ## 1. Subir a GitHub
 
-Crea un repositorio **privado vacío** llamado `mentes-brillantes-smart`. Descomprime el ZIP de código en una carpeta; sube su contenido (no el ZIP, no el paquete `.mbunit`) desde Add file → Upload files, o usa Git. Deben verse `public/`, `worker/`, `tests/`, `docs/`, `schemas/`, `scripts/`, `package.json`, `wrangler.jsonc`, `firestore.rules`, `firebase.json` y `.gitignore` en la raíz. Si GitHub web omite archivos ocultos, añade `.gitignore` manualmente. No subas PDF/audio, informes ni credenciales. La extensión oficial del paquete es `.mbunit` (sin punto intermedio).
+Crea un repositorio **privado vacío** llamado `mentes-brillantes`. Descomprime el ZIP de código en una carpeta; sube su contenido (no el ZIP, no el paquete `.mbunit`) desde Add file → Upload files, o usa Git. Deben verse `public/`, `worker/`, `tests/`, `docs/`, `schemas/`, `scripts/`, `package.json`, `wrangler.jsonc`, `firestore.rules`, `firebase.json` y `.gitignore` en la raíz. Si GitHub web omite archivos ocultos, añade `.gitignore` manualmente. No subas PDF/audio, informes ni credenciales. La extensión oficial del paquete es `.mbunit` (sin punto intermedio).
 
 ## 2. Probar en el PC sin servicios ni instalar dependencias
 
