@@ -45,3 +45,5 @@ button,select,input[type=text],textarea{border-color:#ced9d0;border-radius:11px;
 body.student-role #parentTools,body.student-role [data-review],body.student-role #retryBBC,body.student-role #retryMastery{display:none!important}
 
 .brand-mark.mb-monogram{position:relative;background:#2d473a;color:#f6f7f2;font:750 16px/1 system-ui,sans-serif;letter-spacing:-1px;border:0;border-radius:10px;overflow:hidden}.brand-mark.mb-monogram>span{position:absolute;right:5px;bottom:5px;width:8px;height:2px;border-radius:2px;background:#d7be8b}body.student-role #auditBtn,body.student-role #importBtn{display:none!important}
+
+.brand-mark.mb-logo{overflow:hidden;background:#073c25;border:0}.brand-mark.mb-logo img{width:100%;height:100%;object-fit:contain;display:block}
