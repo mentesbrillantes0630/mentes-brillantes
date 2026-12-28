@@ -47,3 +47,6 @@ body.student-role #parentTools,body.student-role [data-review],body.student-role
 .brand-mark.mb-monogram{position:relative;background:#2d473a;color:#f6f7f2;font:750 16px/1 system-ui,sans-serif;letter-spacing:-1px;border:0;border-radius:10px;overflow:hidden}.brand-mark.mb-monogram>span{position:absolute;right:5px;bottom:5px;width:8px;height:2px;border-radius:2px;background:#d7be8b}body.student-role #auditBtn,body.student-role #importBtn{display:none!important}
 
 .brand-mark.mb-logo{overflow:hidden;background:#073c25;border:0}.brand-mark.mb-logo img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* Immersive reader: full available area, fit without cropping, tap to reveal controls. */
+#readingOverlay{height:100%;height:100dvh;max-height:100%;inset:0;overflow:hidden}#readingOverlay #readingScroll.fit{display:flex;align-items:center;justify-content:center}#readingOverlay #readingScroll.fit #readingFull{flex:none;display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;margin:auto}#readingOverlay #readingScroll.magnified{display:block}#readingOverlay #readingScroll.magnified #readingFull{width:160%;height:auto;max-width:none;max-height:none;margin:0}#readingOverlay.reader-clean #readingScroll{width:100%;padding:0;border:0}#readingOverlay.reader-clean .readingToolbar{display:none!important}

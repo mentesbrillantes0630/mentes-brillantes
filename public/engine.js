@@ -138,8 +138,8 @@ $('readingScroll').addEventListener('pointercancel',()=>{readerMoved=true;reader
 $('readingScroll').addEventListener('pointerup',()=>{readerGesture=null},{passive:true});
 $('readingScroll').addEventListener('click',e=>{if(!readerMoved)toggleReaderControls();readerMoved=false;});
 $('readingFull').tabIndex=0;$('readingFull').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleReaderControls()}});
-const readerOpenClean=openReader;openReader=function(src,title,origin){$('readingOverlay').classList.remove('reader-clean');readerGesture=null;readerMoved=false;readerOpenClean(src,title,origin);$('readingFull').setAttribute('aria-label','Ocultar controles de lectura');};
-const readerCloseClean=closeReader;closeReader=function(){readerCloseClean();$('readingOverlay').classList.remove('reader-clean')};$('closeReading').onclick=closeReader;
+const readerOpenClean=openReader;openReader=function(src,title,origin){$('readingOverlay').classList.remove('reader-clean');readerGesture=null;readerMoved=false;readerOpenClean(src,title,origin);readerFit=true;$('readingScroll').classList.add('fit');$('fitReading').textContent='Ajustar al ancho';$('readingOverlay').classList.add('reader-clean');$('readingFull').setAttribute('aria-label','Mostrar controles de lectura');bridge.setReaderMode?.(true);$('readingFull').focus({preventScroll:true});};
+const readerCloseClean=closeReader;closeReader=function(){bridge.setReaderMode?.(false);readerCloseClean();$('readingOverlay').classList.remove('reader-clean')};$('closeReading').onclick=closeReader;
 
 $('readerAudio').onclick=()=>{const a=$('audio');if(!a.paused){a.pause()}else{const key=D.pages[pageIndex].audio;const [start,end]=D.segments[key];if(limits.audio===end&&a.currentTime>=start&&a.currentTime<end){a.play().catch(()=>notice('No se pudo iniciar el cassette.'))}else play('audio',key)}};for(let event of ['play','pause','ended'])$('audio').addEventListener(event,()=>{$('readerAudio').textContent=$('audio').paused?'Escuchar':'Pausar'});
 // Cassette calibration: preserve complete original audio; provisional boundaries remain editable in audit mode.
