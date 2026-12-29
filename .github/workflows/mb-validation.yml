@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['test/mb-2.4.1-practice']
+    branches: ['test/mb-2.4.1-*']
 permissions:
   contents: read
 jobs:
