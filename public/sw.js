@@ -1,8 +1,10 @@
-const CACHE='mb-shell-v20';
+const CACHE='mb-shell-v21';
 const assets=['/','/index.html','/engine.html','/engine.js','/nordic-flow.css','/shell.css','/app.js','/db.js','/package.js','/progress.js','/backup.js','/cloud.js','/manifest.webmanifest','/mb-brain-192.png','/mb-brain-512.png','/mb-brain-maskable-512.png','/mb-launcher-v3-192.png','/mb-launcher-v3-512.png','/mb-launcher-v3-maskable-512.png','/apple-touch-icon.png','/favicon.ico','/mb-icon-192.png','/mb-icon-512.png','/mb-icon-safe-192.png','/mb-icon-safe-512.png'];
 const branding=new Set(assets.filter(path=>path==='/manifest.webmanifest'||/\.(png|ico)$/.test(path)));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets.map(path=>new Request(new URL(path,self.location.origin),{cache:'reload'}))))));
-// Do not force activation/reload while a student is studying.
+// Activate a staged shell on request from a safe client. Existing study views
+// are not reloaded by this worker; each page defers its own refresh.
+self.addEventListener('message',e=>{if(e.data?.type==='MB_ACTIVATE_UPDATE')e.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mb-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);

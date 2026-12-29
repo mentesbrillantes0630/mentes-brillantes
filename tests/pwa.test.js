@@ -34,3 +34,46 @@ test('PWA install reloads shell resources and activation deletes only older shel
  await run('activate');
  assert.deepEqual(deleted,['mb-shell-v11','mb-shell-v12','mb-shell-v13','mb-shell-v14']);assert.ok(claimed);
 });
+
+test('catalogue detects new versions and assignment changes, not reorderings',()=>{
+ const src=read('app.js'), code=src.slice(src.indexOf('function catalogFingerprint('),src.indexOf('function catalogIdle('));
+ const fingerprint=vm.runInNewContext(code+';catalogFingerprint');
+ const a={id:'unit-2',version:'2.4.1',course:'BBC',number:2,title:'Unit 2',students:['jacobo','jose-pablo']};
+ const b={...a,id:'unit-3',number:3};
+ assert.equal(fingerprint([a,b]),fingerprint([b,{...a,students:[...a.students].reverse(),local:true}]));
+ assert.notEqual(fingerprint([a,b]),fingerprint([{...a,version:'2.4.2'},b]));
+ assert.notEqual(fingerprint([a,b]),fingerprint([{...a,students:['jacobo']},b]));
+});
+
+test('automatic shell update waits for study, import, synchronization and unsent progress',async()=>{
+ const src=read('app.js'), code=src.slice(src.indexOf('function shellIdle('),src.indexOf('async function pollShell('));
+ let reloads=0,activations=0,pending=[],resume;
+ const ctx=vm.createContext({
+  document:{hidden:false,querySelector:()=>null},navigator:{onLine:true},
+  startupBusy:false,loginBusy:false,active:null,unitOpening:0,syncing:false,catalogPollBusy:false,unsaved:[],
+  $:id=>({disabled:false,value:''}),parentRole:()=>ctx.session?.role==='parent',
+  cloud:{trusted:()=>({uid:'student'}),cfg:{projectId:'test'}},session:{role:'student',student:'jacobo'},
+  loginSelection:()=>null,writing:Promise.resolve(),rows:async()=>pending,pref:()=>'',applyingUpdate:false,
+  updatePending:false,registration:{waiting:{postMessage:m=>{assert.equal(m.type,'MB_ACTIVATE_UPDATE');activations++}}},
+  sessionStorage:{setItem:(_,v)=>resume=v},location:{reload:()=>reloads++}
+ });
+ vm.runInContext(code,ctx);
+ for(const [key,value] of [['active',{}],['unitOpening',1],['syncing',true],['unsaved',[{}]],['loginBusy',true]]){
+  const previous=ctx[key];ctx[key]=value;await ctx.applyShellUpdate();ctx[key]=previous;
+ }
+ pending=[{sent:false}];await ctx.applyShellUpdate();pending=[];
+ ctx.session.role='parent';await ctx.applyShellUpdate();ctx.session.role='student';
+ ctx.navigator.onLine=false;await ctx.applyShellUpdate();ctx.navigator.onLine=true;
+ assert.equal(activations,0);assert.equal(reloads,0);
+ await ctx.applyShellUpdate();assert.equal(activations,1);assert.equal(reloads,0);
+ ctx.updatePending=true;ctx.active={};await ctx.applyShellUpdate();assert.equal(reloads,0);
+ ctx.active=null;await ctx.applyShellUpdate();assert.equal(reloads,1);assert.equal(resume,'jacobo');
+});
+
+test('service worker stages updates until explicit activation from the app',async()=>{
+ let activate=0;const listeners={};
+ vm.runInNewContext(read('sw.js'),{self:{addEventListener:(name,fn)=>listeners[name]=fn,skipWaiting:async()=>activate++}});
+ const send=async type=>{let task;listeners.message({data:{type},waitUntil:p=>task=p});await task;};
+ await send('unrelated');assert.equal(activate,0);
+ await send('MB_ACTIVATE_UPDATE');assert.equal(activate,1);
+});
