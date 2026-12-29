@@ -1,6 +1,7 @@
 // Validate historical positional reports against the exact original question bank.
 // The banks are private unit configuration; no course-specific answers in this engine.
 import {blank,bankFor} from './progress.js';
+import {academicVersion} from './package.js';
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9\s']/g,' ').replace(/\s+/g,' ').trim();
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -11,7 +12,7 @@ const describe=q=>({id:q.id,kind:q.kind,skill:q.skill,answer:q.answer,...(q.opti
 export const historicalBank=d=>({pages:d.pages.map((p,i)=>bankFor(d,i).map(describe)),bbc:d.bbc.map(describe),mastery:d.final.map(describe)});
 export function validateHistoricalReport(raw,d,student){
  const v=raw?.packageVersion, h=d.historyBanks?.[v], m=d.manifest;
- if(!h||!((m.packageVersion==='2.4.0'&&['2.2.0','2.3.2'].includes(v))||(m.packageVersion==='2.4.1'&&['2.2.0','2.3.2','2.4.0'].includes(v)))||![2,3].includes(raw.version)||raw.unidad!==m.unitNumber||raw.unitId!==m.unitId||raw.estudiante!==student.label||raw.studentId!==student.id||(raw.courseId&&raw.courseId!==m.courseId))fail();
+ if(!h||!((m.packageVersion==='2.4.0'&&['2.2.0','2.3.2'].includes(v))||(academicVersion(d)==='2.4.1'&&['2.2.0','2.3.2','2.4.0'].includes(v)))||![2,3].includes(raw.version)||raw.unidad!==m.unitNumber||raw.unitId!==m.unitId||raw.estudiante!==student.label||raw.studentId!==student.id||(raw.courseId&&raw.courseId!==m.courseId))fail();
  const src=raw.detalle;
  if(!obj(src)||!obj(src.pages)||!obj(src.bbc)||!obj(src.mastery)||!obj(src.dates)||!Array.isArray(src.history)||!Number.isInteger(src.last)||src.last<0||src.last>=h.pages.length)fail();
  function grade(q,r,study){
