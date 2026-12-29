@@ -1,4 +1,4 @@
-import {isGuided,GUIDED_MODE,LEARNING_REFRESH,MIXED_REFRESH,COVERAGE_REFRESH,versionGreater,latestPreGuided} from './package.js';
+import {isGuided,GUIDED_MODE,LEARNING_REFRESH,MIXED_REFRESH,COVERAGE_REFRESH,versionGreater,latestPreGuided,academicVersion} from './package.js';
 // Pure progress journal. Every change is immutable; repeated delivery is idempotent.
 export const blank=()=>({pages:{},bbc:{},mastery:{},last:0,view:'study',dates:{},history:[],rounds:{bbc:'initial',mastery:'initial'}});
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -6,14 +6,18 @@ const clone=x=>structuredClone(x);
 const at=e=>e.at||'';
 const sort=(a,b)=>at(a).localeCompare(at(b))||a.id.localeCompare(b.id);
 export function bankFor(d,i){const p=d.pages[i];return [...p.original,...p.tasks,p.transfer,...(isGuided(d)?[]:[{id:p.oralId,kind:'open'}]),...(p.refuerzo?[p.refuerzo]:[])];}
-export function diff(before,after,d,make){let out=[];const add=(kind,payload)=>out.push(make(kind,isGuided(d)?{...payload,learningMode:GUIDED_MODE,packageVersion:d.manifest.packageVersion}:payload));
+export function diff(before,after,d,make){let out=[];const add=(kind,payload)=>out.push(make(kind,isGuided(d)?{...payload,learningMode:GUIDED_MODE,packageVersion:academicVersion(d)}:payload));
  if(before.last!==after.last||(before.view||'study')!==(after.view||'study'))add('nav',{last:after.last,view:after.view||'study'});
  for(const [i,p] of Object.entries(after.pages||{})){const old=before.pages?.[i]||{items:{}};for(const [j,r] of Object.entries(p.items||{})){const q=bankFor(d,+i)[+j],o=old.items?.[j];if(!q)continue;let n=Math.max(0,(r.attempts||1)-(o?.attempts||0));if(n)add('attempt',{activity:q.id,group:'study',record:{first:r.first,solved:r.solved,response:r.response,at:r.at,attempts:n,errors:(r.errors||[]).slice((o?.errors||[]).length)}});if(r.review!==null&&r.review!==undefined&&r.review!==o?.review)add('review',{activity:q.id,group:'study',review:r.review});}if(p.done&&!old.done)add('complete',{page:d.pages[i].page,date:after.dates?.[i]});}
  for(const g of ['bbc','mastery']){const round=after.rounds?.[g]||'initial',oldRound=before.rounds?.[g]||'initial';if(round!==oldRound)add(isGuided(d)?'attempt':'reset',{group:g,round,...(isGuided(d)?{action:'retry'}:{})});const bank=g==='bbc'?d.bbc:d.final;for(const [j,r] of Object.entries(after[g]||{})){const o=round===oldRound?before[g]?.[j]:null,q=bank[j];if(!q)continue;if(!o)add('attempt',{activity:q.id,group:g,round,record:{ok:r.ok,first:r.first,response:r.response,at:r.at}});if(r.review!==null&&r.review!==undefined&&r.review!==o?.review)add('review',{activity:q.id,group:g,round,review:r.review});}}
  return out;
 }
 export const activeBBC=(d,s)=>s.legacyBBC===true&&d.manifest.learningRevision===COVERAGE_REFRESH?d.bbc.slice(0,d.manifest.previousBBCCount):d.bbc;
-export function reduce(events,d){const s=blank(),uniq=new Map(events.map(e=>[e.id,e])),list=[...uniq.values()].sort(sort),study=new Map(),exams={bbc:new Map(),mastery:new Map()},done=new Map(),legacyDone=new Map(),resets={bbc:[],mastery:[]},reviews=[];
+export function reduce(events,d){
+ // The catalogue version changes for download/cache; the academic journal does not.
+ const av=academicVersion(d),pv=d.manifest.packageVersion;
+ if(av!==pv){d={...d,manifest:{...d.manifest,packageVersion:av}};events=events.map(e=>e.payload?.packageVersion===pv?{...e,payload:{...e.payload,packageVersion:av}}:e);}
+ const s=blank(),uniq=new Map(events.map(e=>[e.id,e])),list=[...uniq.values()].sort(sort),study=new Map(),exams={bbc:new Map(),mastery:new Map()},done=new Map(),legacyDone=new Map(),resets={bbc:[],mastery:[]},reviews=[];
  // 2.4.1 retains all 2.4.0 activity IDs and positions. Old answer formats
  // remain historical evidence, not new option indices.
  const writingUpdate=d.manifest.learningRevision===COVERAGE_REFRESH&&d.manifest.packageVersion==='2.4.1';
