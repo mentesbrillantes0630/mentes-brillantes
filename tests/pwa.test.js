@@ -25,12 +25,12 @@ test('PWA install reloads shell resources and activation deletes only older shel
  vm.runInNewContext(read('sw.js'),{
   self:{location:{origin:'https://example.test'},addEventListener:(name,fn)=>listeners[name]=fn,clients:{claim:()=>{claimed=true}}},
   URL,Request:class{constructor(url,init){this.url=url.pathname;this.cache=init.cache}},
-  caches:{open:async()=>({addAll:async assets=>{installed=assets}}),keys:async()=>['mb-shell-v11','mb-shell-v12','mb-shell-v13','firebase-test-cache','personal-offline-data'],delete:async k=>deleted.push(k)}
+  caches:{open:async()=>({addAll:async assets=>{installed=assets}}),keys:async()=>['mb-shell-v11','mb-shell-v12','mb-shell-v13','mb-shell-v14','firebase-test-cache','personal-offline-data'],delete:async k=>deleted.push(k)}
  });
  const run=async name=>{let task;listeners[name]({waitUntil:p=>task=p});await task};
  await run('install');
  assert.ok(installed.every(r=>r.cache==='reload'&&existsSync(path(r.url==='/'?'index.html':r.url.slice(1)))));
  assert.ok(installed.some(r=>r.url==='/apple-touch-icon.png'));
  await run('activate');
- assert.deepEqual(deleted,['mb-shell-v11','mb-shell-v12']);assert.ok(claimed);
+ assert.deepEqual(deleted,['mb-shell-v11','mb-shell-v12','mb-shell-v13','mb-shell-v14']);assert.ok(claimed);
 });
