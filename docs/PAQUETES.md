@@ -10,3 +10,11 @@ Para crear gzip (Python): `gzip.compress(json.dumps(obj, ensure_ascii=False, sep
 
 ### Extensiones opcionales compatibles
 Una versión nueva puede anexar etapas opcionales sin cambiar el ID, los índices de las etapas existentes, las respuestas, los tests ni requiredPages. El manifiesto debe declarar optionalExtension:true; cada etapa posterior al tramo obligatorio debe marcar optional:true y tener una clave de página única. El motor permite acceder a estas etapas sin bloquear los exámenes existentes. Nunca se acepta una reducción del banco ni cambios de claves/respuestas. Respaldar el expediente antes de actualizar. La versión 1.1.0 de Unit 42 integra Pronunciation Lab y English Quest en el mismo paquete. No importar el complemento separado.
+
+
+### Recorrido guiado simplificado (2.2.0)
+Para nuevos paquetes BBC se usa learningMode: "guided-choice-v2", con selection/pick, match u order, sin preguntas abiertas ni obligación de validación adulta. Mantener el PDF y audio originales autorizados, enunciados breves y actividades directamente relacionadas con el idioma. El Smart Mastery usa 90% global y al menos 80% por competencia. Una repetición guiada de un test no aprobado se registra como intento inmutable; un test aprobado no se reinicia desde el informe infantil.
+
+Para la migración explícita al banco simplificado se permite learningRevision: "guided-learning-refresh-v1" una vez, con versión superior e IDs de preguntas nuevos. La identidad unitId/courseId/unitNumber debe permanecer exacta; no se genera una segunda unidad. El historial anterior permanece almacenado y las páginas originales ya completadas se reconocen por su clave de página; las nuevas evaluaciones se realizan por separado. Haz respaldo antes de importar. Si se detecta otro ID para el mismo curso y número, la importación se detiene para evitar duplicados. Las versiones anteriores quedan en R2 como respaldo, aunque la biblioteca muestra una única versión por ID.
+
+Si no se han verificado los cortes de audio, usa audioAlignment: "full-track-unverified" y el segmento cassette de 0 a la duración completa, sin inventar tiempos. El lector reproduce y continúa la pista original. Las claves de una adaptación no deben presentarse como soluciones oficiales del editor.
