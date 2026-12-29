@@ -78,3 +78,8 @@ body.student-role #parentTools,body.student-role [data-review],body.student-role
 .compact-v240 .group-options button{min-height:44px;padding:6px 11px;white-space:normal;text-align:left}
 .compact-v240 .group-options button[aria-pressed="true"]{background:#dcece1;border-color:#386b4e;color:#163c2a;box-shadow:inset 0 0 0 1px #386b4e}
 .compact-v240 .group-choice #verify{justify-self:start}
+
+
+/* Neutral selection until the learner confirms the answer. */
+.choice[aria-pressed="true"]:not(.correct):not(.wrong){background:#e1eee4;border-color:#386b4e;color:#163c2a;box-shadow:inset 0 0 0 1px #386b4e}
+.choice[aria-pressed="true"]:not(.correct):not(.wrong) .letter{background:#d1e6d6;border-color:#83aa8c;color:#245936}

@@ -11,7 +11,7 @@ const describe=q=>({id:q.id,kind:q.kind,skill:q.skill,answer:q.answer,...(q.opti
 export const historicalBank=d=>({pages:d.pages.map((p,i)=>bankFor(d,i).map(describe)),bbc:d.bbc.map(describe),mastery:d.final.map(describe)});
 export function validateHistoricalReport(raw,d,student){
  const v=raw?.packageVersion, h=d.historyBanks?.[v], m=d.manifest;
- if(!h||!['2.2.0','2.3.2'].includes(v)||m.packageVersion!=='2.4.0'||![2,3].includes(raw.version)||raw.unidad!==m.unitNumber||raw.unitId!==m.unitId||raw.estudiante!==student.label||raw.studentId!==student.id||(raw.courseId&&raw.courseId!==m.courseId))fail();
+ if(!h||!((m.packageVersion==='2.4.0'&&['2.2.0','2.3.2'].includes(v))||(m.packageVersion==='2.4.1'&&['2.2.0','2.3.2','2.4.0'].includes(v)))||![2,3].includes(raw.version)||raw.unidad!==m.unitNumber||raw.unitId!==m.unitId||raw.estudiante!==student.label||raw.studentId!==student.id||(raw.courseId&&raw.courseId!==m.courseId))fail();
  const src=raw.detalle;
  if(!obj(src)||!obj(src.pages)||!obj(src.bbc)||!obj(src.mastery)||!obj(src.dates)||!Array.isArray(src.history)||!Number.isInteger(src.last)||src.last<0||src.last>=h.pages.length)fail();
  function grade(q,r,study){
@@ -31,3 +31,4 @@ export function validateHistoricalReport(raw,d,student){
  for(const a of src.history){if(!obj(a)||!['bbc','mastery'].includes(a.test)||!date(a.date))fail();const bank=h[a.test],answers=read(bank,a.answers,false),n=Object.values(answers).filter(r=>r.ok===true).length;clean.history.push({test:a.test,date:a.date,answers,result:{n,t:bank.length,completed:Object.keys(answers).length===bank.length}});}
  return clean;
 }
+
