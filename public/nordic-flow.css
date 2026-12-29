@@ -56,3 +56,25 @@ body.student-role #parentTools,body.student-role [data-review],body.student-role
 
 /* Complete commercial wordmark; separate safe-zone launcher icon. */
 .brand-mark.mb-logo{width:92px;height:92px;background:white;border:0;border-radius:14px;box-shadow:none;padding:0;flex:none}.brand-mark.mb-logo img{display:block;width:100%;height:100%;object-fit:contain}.brand{gap:10px}.top .brand-mark.mb-logo{width:72px;height:72px}@media(max-width:600px){.brand-mark.mb-logo{width:78px;height:78px}.top .brand-mark.mb-logo{width:64px;height:64px}}
+
+
+/* Compact question controls, only for schema 3 packages. */
+.compact-v240 #task h2,.compact-v240 #examTask h2{font-size:clamp(17px,2.2vw,20px);line-height:1.35;margin:8px 0}
+.compact-v240 #task .choices,.compact-v240 #examTask .choices{gap:6px}
+.compact-v240 #task .choice,.compact-v240 #examTask .choice{padding:7px 11px;min-height:44px;line-height:1.3}
+.compact-v240 #task .tile,.compact-v240 #examTask .tile,.compact-v240 #tray button{min-height:44px;padding:6px 11px;line-height:1.25}
+.compact-v240 #task .primary.full,.compact-v240 #examTask .primary.full{width:auto;min-height:44px;padding:8px 16px;max-width:100%}
+.compact-v240 #task .pair,.compact-v240 #examTask .pair{gap:6px;margin:4px 0}
+.compact-v240 #task .pair select,.compact-v240 #examTask .pair select{min-height:44px;padding:6px 8px;width:100%;max-width:100%}
+.compact-v240 #task .taskbody,.compact-v240 #examTask .taskbody{margin:6px 0}
+.compact-v240 #task .hint,.compact-v240 #examTask .hint{margin:5px 0}
+.compact-v240 #task .feedback,.compact-v240 #examTask .feedback{padding:10px 12px}
+
+/* Optional answer-group layout configured per activity; assessment is unchanged. */
+.compact-v240 .group-choice{display:grid;gap:8px}
+.compact-v240 .choice-line{display:grid;gap:5px;padding:6px 0;border-bottom:1px solid var(--line,#e2e8e2)}
+.compact-v240 .choice-line b{font-size:15px;line-height:1.35}
+.compact-v240 .group-options{gap:6px;flex-wrap:wrap}
+.compact-v240 .group-options button{min-height:44px;padding:6px 11px;white-space:normal;text-align:left}
+.compact-v240 .group-options button[aria-pressed="true"]{background:#dcece1;border-color:#386b4e;color:#163c2a;box-shadow:inset 0 0 0 1px #386b4e}
+.compact-v240 .group-choice #verify{justify-self:start}

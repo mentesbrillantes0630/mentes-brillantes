@@ -1,3 +1,383 @@
 {
- "$schema":"https://json-schema.org/draft/2020-12/schema",
- "title":"Mentes Brillantes · mbunit v1 (JSON interior)","type":"object","required":["format","version","data"],"properties":{"format":{"const":"mbunit"},"version":{"const":1},"data":{"type":"object","required":["manifest","pages","segments","audio","testImage","bbc","final"],"properties":{"manifest":{"type":"object","required":["schemaVersion","unitId","courseId","unitNumber","courseName","title","theme","packageVersion","requiredPages","sections","audioDuration"],"properties":{"schemaVersion":{"const":2},"unitId":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,79}$"},"courseId":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,79}$"},"unitNumber":{"type":"integer","minimum":1},"courseName":{"type":"string"},"title":{"type":"string","maxLength":180},"theme":{"const":"nordic-flow"},"packageVersion":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},"requiredPages":{"type":"integer","minimum":1},"audioDuration":{"type":"number","exclusiveMinimum":0},"sections":{"type":"array","minItems":1,"items":{"type":"object","required":["name","a","b"],"properties":{"name":{"type":"string"},"a":{"type":"integer","minimum":0},"b":{"type":"integer","minimum":0}}}}}},"pages":{"type":"array","minItems":1,"maxItems":150,"items":{"type":"object","required":["page","title","guide","oral","oralId","image","original","tasks","transfer"],"properties":{"page":{"type":"string"},"title":{"type":"string"},"guide":{"type":"string"},"oral":{"type":"string"},"oralId":{"type":"string"},"image":{"type":"string","pattern":"^data:image/jpeg;base64,"},"audio":{"type":["string","null"]},"original":{"type":"array","items":{"$ref":"#/$defs/question"}},"tasks":{"type":"array","items":{"$ref":"#/$defs/question"}},"transfer":{"$ref":"#/$defs/question"},"refuerzo":{"$ref":"#/$defs/question"}}}},"segments":{"type":"object","additionalProperties":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":0}}},"audio":{"type":"string","pattern":"^data:audio/mpeg;base64,"},"testImage":{"type":"string","pattern":"^data:image/(jpeg|webp);base64,"},"sourcePdf":{"type":"string","pattern":"^data:application/pdf;base64,"},"bbc":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/question"}},"final":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/question"}}}}},"$defs":{"question":{"type":"object","required":["id","kind","prompt","source","skill","explain"],"properties":{"id":{"type":"string"},"kind":{"enum":["pick","fill","order","match","open"]},"prompt":{"type":"string"},"source":{"type":"string"},"skill":{"type":"string"},"explain":{"type":"string"},"hint":{"type":"string"},"responseMode":{"type":"string"},"options":{"type":"array","items":{"type":"string"}},"targets":{"type":"array","items":{"type":"string"}},"answer":{},"audio":{"type":"string"}}}}}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mentes Brillantes · mbunit v1 (JSON interior)",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "data"
+  ],
+  "properties": {
+    "format": {
+      "const": "mbunit"
+    },
+    "version": {
+      "const": 1
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "manifest",
+        "pages",
+        "segments",
+        "audio",
+        "testImage",
+        "bbc",
+        "final"
+      ],
+      "properties": {
+        "manifest": {
+          "type": "object",
+          "required": [
+            "schemaVersion",
+            "unitId",
+            "courseId",
+            "unitNumber",
+            "courseName",
+            "title",
+            "theme",
+            "packageVersion",
+            "requiredPages",
+            "sections",
+            "audioDuration"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                2,
+                3
+              ]
+            },
+            "unitId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+            },
+            "courseId": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+            },
+            "unitNumber": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "courseName": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "theme": {
+              "const": "nordic-flow"
+            },
+            "packageVersion": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "requiredPages": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "audioDuration": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sections": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "a",
+                  "b"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "b": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "learningRevision": {
+              "type": "string"
+            },
+            "previousBBCCount": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "previousPageIds": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "schemaVersion": {
+                    "const": 3
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "learningRevision",
+                  "previousBBCCount",
+                  "previousPageIds"
+                ],
+                "properties": {
+                  "learningRevision": {
+                    "const": "guided-coverage-v1"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 150,
+          "items": {
+            "type": "object",
+            "required": [
+              "page",
+              "title",
+              "guide",
+              "oral",
+              "oralId",
+              "image",
+              "original",
+              "tasks",
+              "transfer"
+            ],
+            "properties": {
+              "page": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "guide": {
+                "type": "string"
+              },
+              "oral": {
+                "type": "string"
+              },
+              "oralId": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string",
+                "pattern": "^data:image/jpeg;base64,"
+              },
+              "audio": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "original": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/question"
+                }
+              },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/question"
+                }
+              },
+              "transfer": {
+                "$ref": "#/$defs/question"
+              },
+              "refuerzo": {
+                "$ref": "#/$defs/question"
+              }
+            }
+          }
+        },
+        "segments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "audio": {
+          "type": "string",
+          "pattern": "^data:audio/mpeg;base64,"
+        },
+        "testImage": {
+          "type": "string",
+          "pattern": "^data:image/(jpeg|webp);base64,"
+        },
+        "sourcePdf": {
+          "type": "string",
+          "pattern": "^data:application/pdf;base64,"
+        },
+        "bbc": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "final": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "historyBanks": {
+          "type": "object",
+          "required": [
+            "2.2.0",
+            "2.3.2"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "manifest": {
+                "properties": {
+                  "schemaVersion": {
+                    "const": 3
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "historyBanks"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "prompt",
+        "source",
+        "skill",
+        "explain"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "pick",
+            "fill",
+            "order",
+            "match",
+            "open"
+          ]
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "skill": {
+          "type": "string"
+        },
+        "explain": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "responseMode": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "answer": {},
+        "audio": {
+          "type": "string"
+        },
+        "presentation": {
+          "const": "choiceRows"
+        },
+        "choiceRows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "presentation"
+            ]
+          },
+          "then": {
+            "required": [
+              "choiceRows",
+              "options",
+              "targets",
+              "answer"
+            ],
+            "properties": {
+              "kind": {
+                "const": "match"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
