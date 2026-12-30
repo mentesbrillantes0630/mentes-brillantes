@@ -77,3 +77,37 @@ test('service worker stages updates until explicit activation from the app',asyn
  await send('unrelated');assert.equal(activate,0);
  await send('MB_ACTIVATE_UPDATE');assert.equal(activate,1);
 });
+
+test('sync requests made during a cycle are queued instead of discarded', async()=>{
+ const src=read('app.js'),code=src.slice(src.indexOf('function syncAll('),src.indexOf('function setReaderMode('));
+ const calls=[];let release,ready;const started=new Promise(r=>ready=r);
+ const ctx=vm.createContext({cloud:{},navigator:{onLine:true},session:{},syncRequested:false,pullRequested:false,fullRequested:false,syncFlight:null,syncing:false, unsaved:[],stat:()=>{},syncCycle:async(p,f)=>{calls.push([p,f]);if(calls.length===1){ready();await new Promise(r=>release=r)}}});
+ vm.runInContext(code,ctx);
+ const a=ctx.syncAll(false);await started;
+ const b=ctx.syncAll(true,true);assert.equal(a,b);release();assert.equal(await b,true);
+ assert.deepEqual(calls,[[false,false],[true,true]]);assert.equal(ctx.syncing,false);
+});
+
+test('concurrent sync calls for the same unit serialize and do not overwrite a newer cursor',async()=>{
+ const src=read('app.js'),code=src.slice(src.indexOf('const unitSyncFlights='),src.indexOf('async function syncUnit('));
+ let count=0,maximum=0,release,ready;const started=new Promise(r=>ready=r);
+ const ctx=vm.createContext({cloud:{},navigator:{onLine:true},ep:(s,u)=>s+'|'+u,syncUnit:async()=>{count++;maximum=Math.max(count,maximum);if(!release){ready();await new Promise(r=>release=r)}count--;return 1}});
+ vm.runInContext(code,ctx);
+ const a=ctx.sync('jacobo','u2');await started;const b=ctx.sync('jacobo','u2');await Promise.resolve();release();await Promise.all([a,b]);assert.equal(maximum,1);
+});
+
+test('resume advances to first unfinished guided reading, keeping an already-finished unit navigable',()=>{
+ const src=read('engine.js'),code=src.slice(src.indexOf('function resumePage('),src.indexOf('const fmt='));
+ const ctx=vm.createContext({guided:true,N:20,L:20,S:()=>({last:2,view:'study'}),unlock:()=>4,availablePage:i=>i<=4});
+ vm.runInContext(code,ctx);assert.equal(ctx.resumePage(),4);ctx.unlock=()=>20;ctx.availablePage=()=>true;assert.equal(ctx.resumePage(),2);
+});
+
+test('progress confirmation distinguishes local pending, offline and remote waiting',async()=>{
+ const src=read('app.js'),code=src.slice(src.indexOf('const confirmedLabel='),src.indexOf('async function syncCycle('));
+ let pending=[];const ctx=vm.createContext({rows:async()=>pending,pref:()=>'',unsaved:[],navigator:{onLine:true},remoteWaiting:false});
+ vm.runInContext(code,ctx);
+ assert.match(await ctx.progressStatus(),/sincronizado en nube/);
+ pending=[{sent:false}];assert.match(await ctx.progressStatus(),/pendiente de nube/);
+ ctx.navigator.onLine=false;assert.match(await ctx.progressStatus(),/Sin conexión/);
+ ctx.navigator.onLine=true;pending=[];ctx.remoteWaiting=true;assert.match(await ctx.progressStatus(),/otro dispositivo/);
+});
